@@ -42,6 +42,9 @@
     name: kibana
     state: started
 
+- name: Restart Kibana now if its configuration changed
+  ansible.builtin.meta: flush_handlers
+
 - name: Wait for Kibana to be ready
   ansible.builtin.uri:
     follow_redirects: none
