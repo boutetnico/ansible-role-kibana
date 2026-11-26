@@ -41,6 +41,7 @@ Role Variables
 | kibana_alerting_rules          | true     | `[]`                        | list      | Alerting rules to create. See `defaults/main.yml`.|
 | kibana_encryption_key          | true     | `""`                        | string    | Encryption key for saved objects and security.    |
 | kibana_config                  | true     | telemetry + newsfeed off    | dict      | Extra config; replaces the default dict.          |
+| kibana_node_options            | true     | `[]`                        | list      | Node.js flags, e.g. `--max-old-space-size=512`.   |
 
 Dependencies
 ------------

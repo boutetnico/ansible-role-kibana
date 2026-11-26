@@ -19,6 +19,8 @@
         name: boutetnico.kibana
       vars:
         kibana_encryption_key: test-encryption-key-min-32-chars-long-12345
+        kibana_node_options:
+          - --max-old-space-size=1024
         kibana_elasticsearch_hosts:
           - "http://elasticsearch-test:9200"
         kibana_data_views:

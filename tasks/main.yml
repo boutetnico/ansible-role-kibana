@@ -29,6 +29,13 @@
   notify: Restart kibana
   no_log: true
 
+- name: Configure Kibana node options
+  ansible.builtin.blockinfile:
+    block: "{{ kibana_node_options | join('\n') }}"
+    path: /etc/kibana/node.options
+    state: "{{ (kibana_node_options | length > 0) | ternary('present', 'absent') }}"
+  notify: Restart kibana
+
 - name: Ensure Kibana is started and starts at boot
   ansible.builtin.service:
     enabled: true

@@ -64,3 +64,5 @@ kibana_encryption_key: ""
 kibana_config:
   telemetry.optIn: false
   newsfeed.enabled: false
+
+kibana_node_options: []

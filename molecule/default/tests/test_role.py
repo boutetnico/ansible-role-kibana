@@ -75,6 +75,14 @@ def test_kibana_extra_configuration(host):
     assert "newsfeed.enabled: false" in content
 
 
+def test_kibana_node_options_configured(host):
+    """Test Kibana node options are configured"""
+    content = host.file("/etc/kibana/node.options").content_string
+
+    assert "--max-old-space-size=1024" in content
+    assert "--dns-result-order=ipv4first" in content
+
+
 def test_kibana_encryption_keys_configured(host):
     """Test Kibana encryption keys are configured"""
     config_file = host.file("/etc/kibana/kibana.yml")
